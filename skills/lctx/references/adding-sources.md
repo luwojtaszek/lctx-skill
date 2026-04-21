@@ -5,7 +5,7 @@ See `schema.md` for the `sources.json` shape.
 ## Universal steps
 
 1. Parse user intent. Determine `name`, `type`, optional `ref`, and `description`.
-   - Derive `name` from the URL/path basename if not given (kebab-case, strip extension).
+   - Derive `name` from the URL/path basename if not given (kebab-case, strip extension). Validate against `^[a-z0-9][a-z0-9-]*$`; reject otherwise.
    - Infer `type`:
      - `https://*` ending in `.txt`/`.md`/`llms-full.txt` → `docs`, **unless** the URL is a GitHub/GitLab HTML page (e.g. `github.com/*/blob/*`). In that case stop and ask the user to provide either the raw URL (for `docs`) or the repo URL (for `git`).
      - other `https://*` or `git@*:*` → `git`
@@ -28,7 +28,7 @@ mkdir -p ~/.config/lctx/sources/git
 git clone --depth 1 ${ref:+--branch "$ref"} "$url" ~/.config/lctx/sources/git/"$name"
 ```
 
-- If `ref` is a commit SHA, `--depth 1 --branch` will not work. Fall back to a full clone and `git -C <path> checkout <sha>`.
+- Treat `ref` as a commit SHA when it matches `^[0-9a-f]{7,40}$` and is not a known tag/branch. For SHAs, `--depth 1 --branch` will not work; use `git clone --filter=blob:none "$url" <path> && git -C <path> checkout <sha>` instead (full history, no blobs).
 - On clone failure, report the error and do NOT touch `sources.json`.
 
 ### docs
@@ -43,12 +43,12 @@ curl -fsSL "$url" -o ~/.config/lctx/sources/docs/"$name".txt
 ### file
 
 - Verify the path exists and is a regular file. If not, stop and report.
-- Do not copy. Store the absolute path verbatim in `path`.
+- Do not copy. Store the canonical absolute path (expand `~`, resolve `.` and `..`) in `path`.
 
 ### directory
 
 - Verify the path exists and is a directory. If not, stop and report.
-- Do not copy. Store the absolute path verbatim in `path`.
+- Do not copy. Store the canonical absolute path (expand `~`, resolve `.` and `..`) in `path`.
 
 ## Reporting
 

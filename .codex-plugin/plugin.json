@@ -1,0 +1,40 @@
+{
+  "name": "lctx",
+  "version": "0.1.0",
+  "description": "Local context store for AI coding agents. Manage git repos, docs, and files under ~/.config/lctx/ and answer questions from them via a scoped subagent.",
+  "author": {
+    "name": "Lukasz Wojtaszek",
+    "url": "https://github.com/luwojtaszek"
+  },
+  "homepage": "https://github.com/luwojtaszek/lctx-skill",
+  "repository": "https://github.com/luwojtaszek/lctx-skill",
+  "license": "MIT",
+  "keywords": [
+    "context",
+    "rag",
+    "local-context",
+    "git",
+    "documentation",
+    "subagent",
+    "version-pinning"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "lctx",
+    "shortDescription": "Local context store for AI coding agents.",
+    "longDescription": "Manage pinned git repos, docs, and local files under ~/.config/lctx/ and answer questions from them via a scoped subagent.",
+    "developerName": "Lukasz Wojtaszek",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/luwojtaszek/lctx-skill",
+    "defaultPrompt": [
+      "Use lctx to answer from pinned local context.",
+      "Add a repo or docs source to lctx.",
+      "Refresh an lctx source."
+    ],
+    "brandColor": "#3B82F6"
+  }
+}

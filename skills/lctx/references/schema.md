@@ -25,7 +25,7 @@ If the file does not exist, create it with `{"version": 1, "sources": []}`.
       "type": "git",
       "url": "https://github.com/langchain-ai/langchain",
       "ref": "v0.3.0",
-      "path": "~/.config/lctx/sources/git/langchain",
+      "path": "/Users/me/.config/lctx/sources/git/langchain",
       "description": "LangChain Python framework",
       "lastUpdated": "2026-04-10T12:00:00Z"
     },
@@ -33,7 +33,7 @@ If the file does not exist, create it with `{"version": 1, "sources": []}`.
       "name": "bun",
       "type": "docs",
       "url": "https://bun.sh/llms-full.txt",
-      "path": "~/.config/lctx/sources/docs/bun.txt",
+      "path": "/Users/me/.config/lctx/sources/docs/bun.txt",
       "description": "Bun runtime docs (llms-full)",
       "lastUpdated": "2026-04-11T09:00:00Z"
     },
@@ -48,7 +48,7 @@ If the file does not exist, create it with `{"version": 1, "sources": []}`.
       "name": "work-monorepo",
       "type": "directory",
       "path": "/Users/me/work/monorepo",
-      "description": "Work monorepo — docs and examples",
+      "description": "Work monorepo - docs and examples",
       "lastUpdated": "2026-04-12T10:00:00Z"
     }
   ]
@@ -59,16 +59,17 @@ If the file does not exist, create it with `{"version": 1, "sources": []}`.
 
 | Field         | Required for       | Notes                                                                                 |
 |---------------|--------------------|---------------------------------------------------------------------------------------|
-| `name`        | all                | unique, kebab-case, used as directory/filename                                        |
+| `name`        | all                | unique; must match `^[a-z0-9][a-z0-9-]*$`; used as directory/filename                 |
 | `type`        | all                | `git` \| `docs` \| `file` \| `directory`                                              |
 | `url`         | `git`, `docs`      | remote source                                                                         |
 | `ref`         | `git` optional     | tag/branch/commit; omitted = default branch                                           |
-| `path`        | all                | may be stored with a `~/` prefix or fully expanded; always expand `~` at read time before invoking filesystem commands |
+| `path`        | all                | absolute, fully expanded (no `~`); canonical on write                                 |
 | `description` | all                | short, human-readable; used to pick sources for a query                               |
 | `lastUpdated` | all                | ISO-8601 UTC; for file/directory reflects registration/refresh, not filesystem mtime  |
 
 ## Invariants
 
 - Names are unique within `sources`.
-- On write: 2-space indent, trailing newline.
+- `name` is safe for shell/filesystem: lowercase alphanumerics and `-` only. Reject anything with `/`, `..`, whitespace, or a leading `-`/`.`.
+- On write: write to `sources.json.tmp`, then atomic rename to `sources.json`. 2-space indent, trailing newline.
 - On read: preserve unknown top-level fields verbatim (forward compat).

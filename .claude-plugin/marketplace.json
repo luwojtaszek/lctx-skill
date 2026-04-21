@@ -1,0 +1,22 @@
+{
+  "name": "lctx",
+  "metadata": {
+    "description": "Marketplace for the lctx skill - local context store for AI coding agents."
+  },
+  "owner": {
+    "name": "Lukasz Wojtaszek",
+    "url": "https://github.com/luwojtaszek"
+  },
+  "plugins": [
+    {
+      "name": "lctx",
+      "source": "./",
+      "description": "Local context store: git repos, docs, and files answered via a scoped subagent.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Lukasz Wojtaszek",
+        "url": "https://github.com/luwojtaszek"
+      }
+    }
+  ]
+}

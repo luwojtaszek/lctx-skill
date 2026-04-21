@@ -8,7 +8,11 @@ See `schema.md` for the `sources.json` shape.
 2. Find the entry by `name`.
    - On miss: stop, tell the user, list existing names.
    - On ambiguity (should not happen, names are unique): stop and report the inconsistency.
-3. Delete on-disk storage **only** for types lctx owns:
+3. Delete on-disk storage **only** for types lctx owns. Before any `rm`, canonicalize the target and verify it stays inside `~/.config/lctx/sources/`:
+   ```bash
+   target=$(cd "$(dirname "$p")" 2>/dev/null && pwd)/$(basename "$p")
+   case "$target" in "$HOME/.config/lctx/sources/"*) :;; *) echo "refuse to rm outside store: $target"; exit 1;; esac
+   ```
    - `git` → `rm -rf ~/.config/lctx/sources/git/<name>`
    - `docs` → `rm -f ~/.config/lctx/sources/docs/<name>.txt`
    - `file` → **do not delete**. The underlying file is user-owned.

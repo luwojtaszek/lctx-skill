@@ -23,11 +23,11 @@ Wait for confirmation unless the user already said "refresh X" explicitly.
 
 ### git
 
-lctx-owned clones are assumed pristine (nobody edits them). First, sanity-check that assumption:
+lctx-owned clones are assumed pristine (nobody edits them). First, sanity-check that assumption — `git status --porcelain` catches modifications, staged changes, and untracked files in one shot:
 
 ```bash
 path=~/.config/lctx/sources/git/<name>
-git -C "$path" diff --quiet && git -C "$path" diff --cached --quiet || { echo "dirty clone at $path — stop and ask the user"; exit 1; }
+[ -z "$(git -C "$path" status --porcelain)" ] || { echo "dirty clone at $path — stop and ask the user"; exit 1; }
 ```
 
 Then fetch and update. Two cases:

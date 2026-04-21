@@ -1,7 +1,6 @@
 ---
 name: lctx
-description: Manage a local context store (git repos, docs, private files) under ~/.config/lctx/ and answer questions from those sources via a scoped subagent. Use when the user asks about a specific library version, a private/internal package, pinned documentation, or wants version-deterministic context.
-allowed-tools: Bash(git *) Bash(curl *) Bash(mkdir *) Bash(rm *) Bash(test *) Read Write Edit Glob Task Agent
+description: Use when the user asks about a specific library version, a private/internal package, pinned documentation, or wants version-deterministic context. Manages a local store of git repos, docs, and files under ~/.config/lctx/ and answers questions via a scoped subagent so raw sources stay out of main context.
 ---
 
 # lctx — local context store

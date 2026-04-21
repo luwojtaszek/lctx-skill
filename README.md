@@ -1,31 +1,49 @@
 # lctx skill
 
-Local context store for AI coding agents. Manages git repos, docs, files, and directories under `~/.config/lctx/` and answers questions from them via a scoped subagent — keeping raw sources out of the main conversation.
+Local context store for AI coding agents. Pins git repos, docs, and local files under `~/.config/lctx/` and answers questions from them via a scoped subagent - keeping raw sources out of main context.
 
-Works in any agent that supports the [Agent Skills](https://agentskills.io) standard. Tested with Claude Code; portable to Codex CLI, Gemini CLI, Cursor CLI, and opencode.
+Skill port of the [lctx CLI](https://github.com/luwojtaszek/lctx). Same store root, separate skill index, no Bun runtime required. Works in any agent that reads [Agent Skills](https://agentskills.io) (Claude Code, Codex, Cursor, Gemini CLI, opencode).
 
 ## Install
 
-### Claude Code (personal)
+### Claude Code custom marketplace
+
+```
+/plugin marketplace add luwojtaszek/lctx-skill
+/plugin install lctx@lctx
+```
+
+### Codex plugin marketplace
+
+```bash
+codex plugin marketplace add luwojtaszek/lctx-skill
+```
+
+Then open `/plugins` in Codex CLI and install `lctx`.
+
+### Claude Code manual
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r .claude/skills/lctx ~/.claude/skills/
+cp -r skills/lctx ~/.claude/skills/
 ```
 
-Or, once published on skills.sh:
+### Codex CLI / Cursor / opencode manual
 
 ```bash
-curl -fsSL https://skills.sh/install/lctx | bash
+mkdir -p ~/.agents/skills
+cp -r skills/lctx ~/.agents/skills/
 ```
 
-### Claude Code (project)
+See [`.codex/INSTALL.md`](.codex/INSTALL.md) for symlink variant.
 
-Copy the `.claude/skills/lctx/` directory into your project.
+### Any agent via skills.sh
 
-### Other agents
+```bash
+npx skills add luwojtaszek/lctx-skill
+```
 
-Drop the `lctx/` directory into your agent's skill location. See your agent's docs.
+Auto-detects installed agents and drops the skill in the right place.
 
 ## Usage
 
@@ -38,8 +56,6 @@ Ask the agent naturally:
 
 ## Storage
 
-Everything lives under `~/.config/lctx/`:
-
 ```
 ~/.config/lctx/
 ├── sources.json
@@ -50,9 +66,14 @@ Everything lives under `~/.config/lctx/`:
 
 `file` and `directory` sources are referenced by absolute path; the skill never copies or modifies them.
 
-## Migrating from the old lctx CLI
+## Relationship to the lctx CLI
 
-The old Bun-based `lctx` CLI wrote `~/.config/lctx/config.json` (different shape). The skill uses `~/.config/lctx/sources.json` — both files can coexist. To migrate, open `config.json`, copy the `sources` array, and save it as `sources.json` with the schema in `references/schema.md`. No automated migration.
+This skill and the [lctx CLI](https://github.com/luwojtaszek/lctx) share the same on-disk store. Different index files:
+
+- CLI writes `~/.config/lctx/config.json`
+- Skill writes `~/.config/lctx/sources.json`
+
+They can coexist. To migrate, copy the `sources` array from `config.json` into `sources.json` (see [`skills/lctx/references/schema.md`](skills/lctx/references/schema.md)).
 
 ## License
 
